@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>GlowNet - Home</title>
+  <style>
+    body{margin:0;font-family:Arial;background:#0d0d0d;color:white;}
+    .navbar{background:#111;padding:15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;border-bottom:1px solid #222;}
+    .navbar h2{margin:0;font-size:22px;background:linear-gradient(to right,#00f5ff,#ff00ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+    .navbar input{padding:8px 12px;border-radius:12px;border:none;outline:none;width:220px;background:#222;color:white;}
+    .navbar button{padding:8px 12px;border:none;border-radius:12px;background:#00f5ff;cursor:pointer;font-weight:bold;}
+    .container{display:flex;justify-content:center;margin-top:20px;gap:20px;}
+    .sidebar{width:220px;background:#111;padding:20px;border-radius:15px;height:520px;border:1px solid #222;}
+    .sidebar h3{margin-top:0;color:#00f5ff;}
+    .sidebar a{display:block;padding:12px;margin-top:10px;border-radius:12px;background:#1a1a1a;color:white;text-decoration:none;}
+    .sidebar a:hover{background:linear-gradient(to right,#00f5ff,#ff00ff);color:black;font-weight:bold;}
+    .feed{width:520px;}
+     .stories{
+      display:flex;
+      gap:12px;
+      overflow-x:auto;
+      padding: 15px;
+      border-radius: 15px;
+      background:#111;
+      border:1px solid #222;
+    }
+
+
+    .postbox{margin-top:15px;background:#111;padding:15px;border-radius:15px;border:1px solid #222;}
+    textarea{width:100%;height:70px;border-radius:12px;border:none;outline:none;background:#1a1a1a;color:white;padding:12px;font-size:15px;resize:none;}
+    .postbox button{display:inline-block;width:auto}
+    .post{margin-top:20px;background:#111;padding:15px;border-radius:15px;border:1px solid #222;}
+    .post h4{margin:0;color:cyan;}
+    .post p{color:#ddd;}
+    .actions{display:flex;justify-content:space-around;margin-top:10px;gap:10px;}
+    .actions button{flex:1;padding:10px;border:none;border-radius:12px;cursor:pointer;background:#1a1a1a;color:white;font-weight:bold;}
+    .actions button:hover{background:cyan;color:black;}
+    .profile{width:240px;background:#111;padding:20px;border-radius:15px;height:520px;border:1px solid #222;text-align:center;}
+    .profile img{width:90px;height:90px;border-radius:50%;border:3px solid #00f5ff;}
+    .profile h3{margin:10px 0 5px 0;color:#ff00ff;}
+    .profile p{margin:0;color:#ccc;font-size:14px;}
+      .profile button{
+      margin-top: 15px;
+      padding: 10px;
+      width:100%;
+      border:none;
+      border-radius: 12px;
+      cursor:pointer;
+      font-weight:bold;
+      background: linear-gradient(to right, #00f5ff, #ff00ff);
+      color:black;}
+    .bottom-nav{position:fixed;bottom:0;width:100%;background:#111;display:flex;justify-content:space-around;padding:12px;border-top:1px solid #222;}
+    .bottom-nav button{background:#1a1a1a;border:none;color:white;}
+    .bottom-nav button:hover{background:cyan;color:black;}
+    @media(max-width:900px){.sidebar,.profile{display:none;}.feed{width:95%;}}
+  </style>
+</head>
+<body>
+  <div class=""container">
+  <div class="sidebar"></div>
+       <div class="stories">
+        <div class="story">
+          <img src="https://i.pravatar.cc/60?img=1">
+          <p>@you</p>
+        </div>
+
+        <div class="story">
+          <img src="https://i.pravatar.cc/60?img=2">
+          <p>@hdVinzuda</p>
+        </div>
+
+        <div class="story">
+          <img src="https://i.pravatar.cc/60?img=3">
+          <p>@geeta1988</p>
+        </div>
+
+        <div class="story">
+          <img src="https://i.pravatar.cc/60?img=4">
+          <p>@ddVinzuda</p>
+        </div>
+
+        <div class="story">
+          <img src="https://i.pravatar.cc/60?img=5">
+          <p>@ndVinzuda</p>
+        </div>
+        
+       <div class="story">
+          <img src="https://i.pravatar.cc/60?img=6">
+          <p>@laxmivinzuda</p>
+        </div>
+      </div>
+
+<div class="navbar">
+  <h2>GlowNet</h2>
+  <input type="text" placeholder="Search people, posts..." onclick="window.location.href='search.html'">
+  <button onclick="window.location.href='upload.html'">+</button>
+</div>
+
+<div class="container">
+
+  <div class="sidebar">
+    <h3>Menu</h3>
+    <a href="index.html">🏠 Home</a>
+    <a href="profile.html">👤 Profile</a>
+    <a href="messages.html">💬 Messages</a>
+    <a href="upload.html">📸 Upload</a>
+    <a href="settings.html">⚙ Settings</a>
+    <a href="logout.html">🚪 Logout</a>
+  </div>
+
+  <div class="feed">
+    <div class="postbox">
+      <textarea id="postText" placeholder="What's happening today?"></textarea>
+      <button onclick="createPost()">Post Now</button>
+    </div>
+
+    <div id="posts"></div>
+  </div>
+
+  <div class="profile">
+    <img src="https://i.pravatar.cc/100?img=12">
+    <h3 id="myName">Loading...</h3>
+    <p id="myUsername">@username</p>
+    <br>
+    <p>Followers: <b style="color:cyan;" id="followers">0</b></p>
+    <p>Following: <b style="color:cyan;" id="following">0</b></p>
+    <button onclick="window.location.href='profile.html'">View Profile</button>
+  </div>
+
+</div>
+
+<div class="bottom-nav">
+  <button onclick="window.location.href='index.html'">🏠</button>
+  <button onclick="window.location.href='search.html'">🔍</button>
+  <button onclick="window.location.href='upload.html'">➕</button>
+  <button onclick="window.location.href='messages.html'">💬</button>
+  <button onclick="window.location.href='profile.html'">👤</button>
+</div>
+
+<script type="module">
+  import { auth, db } from "./firebase.js";
+  import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+  import { doc, getDoc, collection, addDoc, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+  let currentUser;
+
+  onAuthStateChanged(auth, async (user) => {
+    if(user){
+      currentUser = user;
+      loadMyData();
+      loadPosts();
+    } else {
+      window.location.href = "login.html";
+    }
+  });
+
+  async function loadMyData(){
+    const userDoc = await getDoc(doc(db, "users", currentUser.uid));
+    const data = userDoc.data();
+    document.getElementById("myName").innerText = data.name;
+    document.getElementById("myUsername").innerText = "@" + data.username;
+    document.getElementById("followers").innerText = data.followers;
+    document.getElementById("following").innerText = data.following;
+  }
+
+  window.createPost = async function(){
+    let text = document.getElementById("postText").value;
+    if(text.trim() === "") return alert("Write something!");
+
+    const userDoc = await getDoc(doc(db, "users", currentUser.uid));
+    const data = userDoc.data();
+
+    await addDoc(collection(db, "posts"), {
+      uid: currentUser.uid,
+      username: data.username,
+      name: data.name,
+      text: text,
+      time: Date.now()
+    });
+
+    document.getElementById("postText").value = "";
+  }
+
+  function loadPosts(){
+    const q = query(collection(db, "posts"), orderBy("time","desc"));
+    onSnapshot(q, (snapshot) => {
+      let postsDiv = document.getElementById("posts");
+      postsDiv.innerHTML = "";
+      snapshot.forEach((docu) => {
+        let d = docu.data();
+        postsDiv.innerHTML += `
+          <div class="post">
+            <h4>@${d.username}</h4>
+            <p>${d.text}</p>
+          </div>
+        `;
+      });
+    });
+  }
+</script>
+
+</body>
+</html>
+
